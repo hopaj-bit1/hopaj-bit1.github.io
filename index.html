@@ -117,6 +117,10 @@
   @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
   .hero-media .corner{position:absolute;right:-1px;top:-1px;width:76px;height:76px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(247,245,241,.85);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
 
+  .hero-strip{display:grid;grid-template-columns:1.15fr .9fr 1.15fr;gap:8px;margin-bottom:clamp(18px,2.2vw,28px)}
+  .hero-strip img{width:100%;height:clamp(56px,6.8vw,90px);object-fit:cover;filter:saturate(.93) contrast(1.03)}
+  .hero-strip img:nth-child(2){transform:translateY(-6px)}
+
   .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(28px,5vw,54px);border-top:1px solid var(--line)}
   .stat{padding:26px 22px 0 0;border-right:1px solid var(--line)}
   .stat:last-child{border-right:0}
@@ -186,6 +190,36 @@
   .quote blockquote{font-family:var(--display);font-weight:600;font-size:clamp(28px,5.2vw,72px);line-height:1.02;letter-spacing:-.04em;margin:24px auto 0;max-width:22ch;text-wrap:balance}
   .quote .by{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8f8b83}
 
+  /* walk */
+  .walk{position:relative;height:calc(var(--scenes,6) * 100vh);height:calc(var(--scenes,6) * 100svh);padding:0;background:#0d0d0d}
+  .walk-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0d0d;color:#F2EFE9}
+  .walk-scene{position:absolute;inset:0;opacity:0;will-change:opacity}
+  .walk-scene:first-child{opacity:1}
+  .walk-scene img{width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 50%;filter:saturate(.95) contrast(1.02) brightness(.86)}
+  .walk-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 28%,rgba(10,10,10,0) 46%,rgba(10,10,10,.72) 100%)}
+  .walk-scene figcaption{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);z-index:2;display:flex;flex-direction:column;gap:8px}
+  .walk-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,233,.72);font-weight:600}
+  .walk-name{font-family:var(--display);font-weight:600;font-size:clamp(30px,5.4vw,72px);line-height:.98;letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+  .walk-note{font-size:13.5px;color:#F2EFE9;font-weight:600;letter-spacing:.02em}
+  .walk-note b{color:var(--accent);font-weight:600}
+  .walk-hud{position:absolute;left:var(--pad);right:var(--pad);top:clamp(84px,11vh,120px);z-index:200;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:rgba(242,239,233,.78);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+  .walk-count{display:inline-flex;align-items:baseline;gap:6px}
+  .walk-count b{font-family:var(--display);font-size:14px;letter-spacing:.04em;color:#F2EFE9;font-weight:600}
+  .walk-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.16);z-index:200}
+  .walk-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+
+  /* events */
+  .events{border-top:1px solid var(--line)}
+  .events-list{border-top:1px solid var(--line)}
+  .event-row{display:grid;grid-template-columns:170px 1fr 26px;gap:clamp(16px,3vw,40px);align-items:baseline;padding:20px 0;border-bottom:1px solid var(--line);transition:background .25s var(--ease)}
+  .event-row:hover{background:rgba(244,105,27,.06)}
+  .event-date{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
+  .event-title{font-family:var(--display);font-weight:600;font-size:clamp(16px,1.7vw,22px);letter-spacing:-.02em;line-height:1.2}
+  .event-ar{justify-self:end;font-size:18px;color:var(--accent);transition:transform .25s var(--ease)}
+  .event-row:hover .event-ar{transform:translateX(4px)}
+  .events-foot{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .events-sync{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .reveal.in{opacity:1;transform:none}
@@ -216,6 +250,12 @@
     .step{border-right:0;padding:22px 0 0}
     .step+.step{border-top:1px solid var(--line);margin-top:0}
     .hero-media{min-height:70vw}
+    .hero-strip img{height:52px}
+    .walk-name{font-size:clamp(26px,8.6vw,42px)}
+    .walk-hud{top:78px;letter-spacing:.13em;font-size:10px}
+    .walk-scene figcaption{bottom:30px}
+    .event-row{grid-template-columns:1fr 22px;gap:6px 14px;padding:16px 0}
+    .event-date{grid-column:1/-1}
   }
   .mobile-menu{
     position:fixed;inset:0;z-index:55;background:var(--paper);padding:110px var(--pad) 40px;
@@ -237,6 +277,7 @@
     </a>
     <nav class="nav" aria-label="Основная навигация">
       <a href="#projects">Проекты</a>
+      <a href="#walk">Прогулка</a>
       <a href="#company">Компания</a>
       <a href="#process">Как купить</a>
     </nav>
@@ -249,6 +290,7 @@
 
 <div class="mobile-menu" id="mobileMenu">
   <a href="#projects">Проекты</a>
+  <a href="#walk">Прогулка</a>
   <a href="#company">Компания</a>
   <a href="#process">Как купить</a>
 </div>
@@ -260,6 +302,11 @@
     <div class="wrap">
       <div class="hero-grid">
         <div class="hero-copy">
+          <div class="hero-strip reveal" aria-hidden="true">
+            <img src="img/m36.webp" alt="">
+            <img src="img/about.webp" alt="">
+            <img src="img/yugtaun.webp" alt="">
+          </div>
           <div class="eyebrow">Санкт-Петербург · с 2003 года</div>
           <h1 class="h-xl">Строим<br>город, в котором <span class="accent">живут</span></h1>
           <p class="hero-lead">Полный цикл: от проекта и монолита до фасадов, отделки и управления домом. Собственные службы заказчика и генподряда — поэтому сроки держим, а качество проверяем сами.</p>
@@ -416,6 +463,71 @@
     </div>
   </section>
 
+  <!-- WALK -->
+  <section class="walk" id="walk" style="--scenes:6" aria-label="Прогулка по кварталам КВС">
+    <div class="walk-sticky">
+      <figure class="walk-scene">
+        <img src="img/yugtaun.webp" alt="ЮгТаун, квартал «Канада» — благоустроенный двор" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">ЮгТаун · Звёздная</span>
+          <span class="walk-name">Квартал «Канада»</span>
+          <span class="walk-note">от <b>7,21 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <figure class="walk-scene">
+        <img src="img/m36.webp" alt="Квартал бизнес-класса М36 — фасады" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">М36 · Московский район</span>
+          <span class="walk-name">Квартал бизнес-класса</span>
+          <span class="walk-note">от <b>11,14 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <figure class="walk-scene">
+        <img src="img/kurskaya.webp" alt="Дом на Курской — кирпичные фасады" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">Дом на Курской · Обводный канал</span>
+          <span class="walk-name">Кирпичный квартал</span>
+          <span class="walk-note">от <b>14,98 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <figure class="walk-scene">
+        <img src="img/dubrovsky.webp" alt="Дубровский — двор с детской площадкой" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">Дубровский · Пушкин</span>
+          <span class="walk-name">Третья очередь</span>
+          <span class="walk-note">от <b>7,60 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <figure class="walk-scene">
+        <img src="img/lyubograd.webp" alt="Любоград, квартал «Золотая рыбка» — фасады и двор" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">Любоград · Петергоф</span>
+          <span class="walk-name">«Золотая рыбка»</span>
+          <span class="walk-note">от <b>7,79 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <figure class="walk-scene">
+        <img src="img/yasno.webp" alt="Ясно.Янино, квартал «Видный» — двор" loading="lazy">
+        <figcaption>
+          <span class="walk-kicker">Ясно.Янино · Всеволожск</span>
+          <span class="walk-name">Квартал «Видный»</span>
+          <span class="walk-note">от <b>5,17 млн ₽</b> за квартиру</span>
+        </figcaption>
+      </figure>
+
+      <div class="walk-hud">
+        <span>Прогулка по кварталам</span>
+        <span class="walk-count"><b id="walkNum">01</b> / 06</span>
+      </div>
+      <div class="walk-bar"><i id="walkBar"></i></div>
+    </div>
+  </section>
+
   <!-- PROCESS -->
   <section id="process">
     <div class="wrap">
@@ -432,6 +544,42 @@
         <div class="step"><div class="num">02</div><h3>Бронь</h3><p>Фиксируем квартиру и цену. Показываем все условия договора без мелкого шрифта.</p></div>
         <div class="step"><div class="num">03</div><h3>Сделка</h3><p>Аккредитив, ипотека или рассрочка. Юристы проверяют документы вместе с вами.</p></div>
         <div class="step"><div class="num">04</div><h3>Ключи</h3><p>Передача в срок, гарантия и управляющая компания, которая уже знает дом.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTS -->
+  <section class="events" id="events">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="titles">
+          <div class="eyebrow">События компании</div>
+          <h2 class="h-lg" style="margin-top:16px">Что происходит в КВС</h2>
+        </div>
+        <p>Новости, ипотечные программы и жизнь кварталов. Подтягиваем с официального сайта и показываем здесь.</p>
+      </div>
+
+      <div class="events-list reveal" id="eventsList">
+        <a class="event-row" href="https://kvsspb.ru/novosti/ne-khvataet-na-pervyy-vznos-my-dobavim/" target="_blank" rel="noopener">
+          <span class="event-date">10 декабря 2026</span>
+          <span class="event-title">Не хватает на первый взнос? Мы добавим!</span>
+          <span class="event-ar">→</span>
+        </a>
+        <a class="event-row" href="https://kvsspb.ru/novosti/obmenyayte-kvartiru-na-bolee-prostornuyu-s-gk-kvs-/" target="_blank" rel="noopener">
+          <span class="event-date">10 декабря 2026</span>
+          <span class="event-title">Обменяйте квартиру на более просторную с ГК «КВС»!</span>
+          <span class="event-ar">→</span>
+        </a>
+        <a class="event-row" href="https://kvsspb.ru/novosti/v-lyubograde-otkryty-novye-tramvaynye-ostanovki/" target="_blank" rel="noopener">
+          <span class="event-date">8 декабря 2026</span>
+          <span class="event-title">В «Любограде» открыты новые трамвайные остановки</span>
+          <span class="event-ar">→</span>
+        </a>
+      </div>
+
+      <div class="events-foot reveal">
+        <a class="link-more" href="https://kvsspb.ru/novosti/" target="_blank" rel="noopener">Все новости на kvsspb.ru <span class="ar">→</span></a>
+        <span class="events-sync" id="eventsSync">обновляется автоматически</span>
       </div>
     </div>
   </section>
@@ -472,6 +620,97 @@
     entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
   }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
   document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+
+  /* ---------- скролл-прогулка по кварталам ---------- */
+  var walk = document.getElementById('walk');
+  if (walk) {
+    var scenes = Array.prototype.slice.call(walk.querySelectorAll('.walk-scene'));
+    var N = scenes.length;
+    var numEl = document.getElementById('walkNum');
+    var barEl = document.getElementById('walkBar');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var target = 0, cur = 0, raf = null, inView = false;
+
+    var compute = function(){
+      var rect = walk.getBoundingClientRect();
+      var total = walk.offsetHeight - window.innerHeight;
+      var p = total > 0 ? -rect.top / total : 0;
+      p = Math.max(0, Math.min(1, p));
+      target = p * N;
+      if (barEl) barEl.style.width = (p * 100).toFixed(2) + '%';
+      var idx = Math.min(N, Math.max(1, Math.round(target) + 1));
+      if (numEl) numEl.textContent = idx < 10 ? '0' + idx : '' + idx;
+    };
+
+    var render = function(){
+      cur = target;
+      for (var i = 0; i < N; i++) {
+        var scene = scenes[i];
+        var local = cur - i;
+        var a = Math.max(0, Math.min(1, (0.58 - Math.abs(local)) / 0.12));
+        scene.style.opacity = a.toFixed(3);
+        scene.style.zIndex = String(Math.round(a * 100));
+        if (!reduce) {
+          var img = scene.firstElementChild;
+          if (img) img.style.transform = 'translate3d(' + (-local * 7).toFixed(2) + '%,' + (local * 1.6).toFixed(2) + '%,0) scale(' + (1.18 - a * 0.02).toFixed(3) + ')';
+        }
+      }
+      raf = null;
+    };
+
+    var kick = function(){
+      compute();
+      if (!raf) raf = requestAnimationFrame(render);
+    };
+
+    new IntersectionObserver(function(entries){
+      inView = entries[0].isIntersecting;
+      if (inView) kick();
+    }, {threshold:0}).observe(walk);
+
+    window.addEventListener('scroll', function(){ if (inView) kick(); }, {passive:true});
+    window.addEventListener('resize', kick);
+    compute(); render();
+  }
+
+  /* ---------- события: подтягиваем events.json ---------- */
+  var list = document.getElementById('eventsList');
+  var sync = document.getElementById('eventsSync');
+  if (list) {
+    fetch('events.json?v=' + Date.now(), {cache:'no-store'}).then(function(r){
+      if (!r.ok) throw new Error('no events');
+      return r.json();
+    }).then(function(data){
+      if (!data || !data.items || !data.items.length) return;
+      var frag = document.createDocumentFragment();
+      data.items.slice(0, 6).forEach(function(it){
+        var a = document.createElement('a');
+        a.className = 'event-row';
+        a.href = it.url;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        var d = document.createElement('span');
+        d.className = 'event-date';
+        d.textContent = it.date;
+        var t = document.createElement('span');
+        t.className = 'event-title';
+        t.textContent = it.title;
+        var ar = document.createElement('span');
+        ar.className = 'event-ar';
+        ar.textContent = '→';
+        a.appendChild(d); a.appendChild(t); a.appendChild(ar);
+        frag.appendChild(a);
+      });
+      list.innerHTML = '';
+      list.appendChild(frag);
+      if (sync && data.updated) {
+        var dt = new Date(data.updated);
+        sync.textContent = 'синхронизировано ' + dt.toLocaleDateString('ru-RU', {day:'numeric', month:'long'});
+      }
+    }).catch(function(){
+      if (sync) sync.textContent = 'официальные новости ГК «КВС»';
+    });
+  }
 })();
 </script>
 </body>
