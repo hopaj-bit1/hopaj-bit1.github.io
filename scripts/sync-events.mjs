@@ -44,26 +44,37 @@ const items = [...html.matchAll(/<a href="(\/novosti\/[^"]+)" class="news-item[^
 
 if (!items.length) throw new Error('no events parsed — site markup changed?');
 
-const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
-if (prev && JSON.stringify(prev.items) === JSON.stringify(items)) {
-  console.log('events: no changes');
-  process.exit(0);
-}
-
-writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), source: SRC, items }, null, 2) + '\n', 'utf8');
-console.log('events: updated', items.length);
-
 const gitCandidates = [
   process.env.GIT_EXE,
   'E:\\Git\\cmd\\git.exe',
   'C:\\Program Files\\Git\\cmd\\git.exe'
 ].filter(Boolean);
 const git = gitCandidates.find((p) => existsSync(p)) || 'git';
+const gitEnv = { ...process.env, GIT_TERMINAL_PROMPT: '0', GCM_INTERACTIVE: 'never' };
+const hasRepo = existsSync(path.join(ROOT, '.git'));
+
+const prev = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+const same = prev && JSON.stringify(prev.items) === JSON.stringify(items);
+if (same) {
+  let dirty = false;
+  if (hasRepo) {
+    try {
+      dirty = execFileSync(git, ['status', '--porcelain', '--', 'events.json'], { cwd: ROOT, env: gitEnv, encoding: 'utf8' }).trim() !== '';
+    } catch { dirty = true; }
+  }
+  if (!dirty) {
+    console.log('events: no changes');
+    process.exit(0);
+  }
+}
+
+writeFileSync(OUT, JSON.stringify({ updated: new Date().toISOString(), source: SRC, items }, null, 2) + '\n', 'utf8');
+console.log('events: updated', items.length);
 
 try {
-  execFileSync(git, ['add', 'events.json'], { cwd: ROOT });
-  execFileSync(git, ['commit', '-m', 'events: sync with kvsspb.ru'], { cwd: ROOT });
-  execFileSync(git, ['push'], { cwd: ROOT });
+  execFileSync(git, ['add', 'events.json'], { cwd: ROOT, env: gitEnv });
+  execFileSync(git, ['commit', '-m', 'events: sync with kvsspb.ru'], { cwd: ROOT, env: gitEnv });
+  execFileSync(git, ['push'], { cwd: ROOT, env: gitEnv });
   console.log('events: pushed');
 } catch (e) {
   console.error('events: git failed —', e.message);
