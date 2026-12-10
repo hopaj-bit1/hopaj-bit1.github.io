@@ -133,7 +133,7 @@
   .marquee-track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
   .marquee:hover .marquee-track{animation-play-state:paused}
   .marquee span{display:inline-flex;align-items:center;gap:26px;padding:17px 26px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;font-weight:500}
-  .marquee span::after{content:"✳";color:var(--accent);font-size:14px}
+  .marquee span::after{content:"";width:3px;height:3px;border-radius:50%;background:var(--accent);flex:none}
   @keyframes slide{to{transform:translateX(-50%)}}
   @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
@@ -192,21 +192,28 @@
 
   /* walk */
   .walk{position:relative;height:calc(var(--scenes,6) * 100vh);height:calc(var(--scenes,6) * 100svh);padding:0;background:#0d0d0d}
-  .walk-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0d0d;color:#F2EFE9}
-  .walk-scene{position:absolute;inset:0;opacity:0;will-change:opacity}
-  .walk-scene:first-child{opacity:1}
-  .walk-scene img{width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 50%;filter:saturate(.95) contrast(1.02) brightness(.86)}
-  .walk-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.55) 0%,rgba(10,10,10,0) 28%,rgba(10,10,10,0) 46%,rgba(10,10,10,.72) 100%)}
-  .walk-scene figcaption{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(40px,7vh,84px);z-index:2;display:flex;flex-direction:column;gap:8px}
-  .walk-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,233,.72);font-weight:600}
-  .walk-name{font-family:var(--display);font-weight:600;font-size:clamp(30px,5.4vw,72px);line-height:.98;letter-spacing:-.04em;max-width:16ch;text-wrap:balance}
+  .walk-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0d0d0d;color:#F2EFE9;isolation:isolate}
+  .walk-scene{position:absolute;inset:0;opacity:0;will-change:opacity;contain:layout paint style;transition:opacity .85s cubic-bezier(.33,0,.2,1)}
+  .walk-scene.on{opacity:1}
+  .walk-scene picture{display:block;width:100%;height:100%}
+  .walk-scene img{display:block;width:100%;height:100%;object-fit:cover;will-change:transform;transform-origin:50% 52%;filter:saturate(.98) contrast(1.03) brightness(.9);backface-visibility:hidden}
+  .walk-scene::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(10,10,10,.58) 0%,rgba(10,10,10,0) 24%,rgba(10,10,10,.08) 44%,rgba(10,10,10,.62) 68%,rgba(10,10,10,.92) 100%)}
+  .walk-scene figcaption{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(44px,7.5vh,88px);z-index:2;display:flex;flex-direction:column;gap:9px;opacity:0;transform:translateY(14px);transition:opacity .3s ease,transform .3s ease}
+  .walk-scene.on figcaption{opacity:1;transform:none;transition:opacity .55s var(--ease) .2s,transform .6s var(--ease) .2s}
+  .walk-kicker{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(242,239,233,.78);font-weight:600;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .walk-kicker::before{content:"";width:26px;height:1px;background:var(--accent);flex:none}
+  .walk-name{font-family:var(--display);font-weight:600;font-size:clamp(30px,5.2vw,70px);line-height:.98;letter-spacing:-.04em;max-width:16ch;text-wrap:balance;text-shadow:0 2px 30px rgba(0,0,0,.35)}
   .walk-note{font-size:13.5px;color:#F2EFE9;font-weight:600;letter-spacing:.02em}
   .walk-note b{color:var(--accent);font-weight:600}
-  .walk-hud{position:absolute;left:var(--pad);right:var(--pad);top:clamp(84px,11vh,120px);z-index:200;display:flex;justify-content:space-between;align-items:flex-start;gap:16px;color:rgba(242,239,233,.78);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.65)}
-  .walk-count{display:inline-flex;align-items:baseline;gap:6px}
-  .walk-count b{font-family:var(--display);font-size:14px;letter-spacing:.04em;color:#F2EFE9;font-weight:600}
-  .walk-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.16);z-index:200}
+  .walk-shade{position:absolute;inset:0;z-index:120;pointer-events:none;background:radial-gradient(125% 95% at 50% 42%,rgba(0,0,0,0) 46%,rgba(0,0,0,.34) 100%)}
+  .walk-grain{position:absolute;inset:0;z-index:130;pointer-events:none;opacity:.055;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='.65'/%3E%3C/svg%3E");background-size:160px 160px}
+  .walk-hud{position:absolute;left:var(--pad);right:var(--pad);top:clamp(84px,11vh,120px);z-index:200;display:flex;justify-content:flex-end;align-items:flex-start;color:rgba(242,239,233,.8);font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;text-shadow:0 1px 14px rgba(0,0,0,.65)}
+  .walk-count{display:inline-flex;align-items:baseline;gap:8px}
+  .walk-count b{font-family:var(--display);font-size:15px;letter-spacing:.04em;color:#F2EFE9;font-weight:600}
+  .walk-count span{font-size:10.5px;letter-spacing:.18em;color:rgba(242,239,233,.55)}
+  .walk-bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.14);z-index:200}
   .walk-bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .12s linear}
+  @media(prefers-reduced-motion:reduce){.walk-scene,.walk-scene figcaption{transition:none}}
 
   /* events */
   .events{border-top:1px solid var(--line)}
@@ -466,8 +473,11 @@
   <!-- WALK -->
   <section class="walk" id="walk" style="--scenes:6" aria-label="Прогулка по кварталам КВС">
     <div class="walk-sticky">
-      <figure class="walk-scene">
-        <img src="img/yugtaun.webp" alt="ЮгТаун, квартал «Канада» — благоустроенный двор" loading="lazy">
+      <figure class="walk-scene on">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/yugtaun-port.webp">
+          <img src="img/walk/yugtaun-2000.webp" alt="ЮгТаун, квартал «Канада» — благоустроенный двор" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">ЮгТаун · Звёздная</span>
           <span class="walk-name">Квартал «Канада»</span>
@@ -476,7 +486,10 @@
       </figure>
 
       <figure class="walk-scene">
-        <img src="img/m36.webp" alt="Квартал бизнес-класса М36 — фасады" loading="lazy">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/m36-port.webp">
+          <img src="img/walk/m36-2000.webp" alt="Квартал бизнес-класса М36 — фасады" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">М36 · Московский район</span>
           <span class="walk-name">Квартал бизнес-класса</span>
@@ -485,7 +498,10 @@
       </figure>
 
       <figure class="walk-scene">
-        <img src="img/kurskaya.webp" alt="Дом на Курской — кирпичные фасады" loading="lazy">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/kurskaya-port.webp">
+          <img src="img/walk/kurskaya-2000.webp" alt="Дом на Курской — кирпичные фасады" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">Дом на Курской · Обводный канал</span>
           <span class="walk-name">Кирпичный квартал</span>
@@ -494,7 +510,10 @@
       </figure>
 
       <figure class="walk-scene">
-        <img src="img/dubrovsky.webp" alt="Дубровский — двор с детской площадкой" loading="lazy">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/dubrovsky-port.webp">
+          <img src="img/walk/dubrovsky-2000.webp" alt="Дубровский — двор с детской площадкой" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">Дубровский · Пушкин</span>
           <span class="walk-name">Третья очередь</span>
@@ -503,7 +522,10 @@
       </figure>
 
       <figure class="walk-scene">
-        <img src="img/lyubograd.webp" alt="Любоград, квартал «Золотая рыбка» — фасады и двор" loading="lazy">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/lyubograd-port.webp">
+          <img src="img/walk/lyubograd-2000.webp" alt="Любоград, квартал «Золотая рыбка» — фасады и двор" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">Любоград · Петергоф</span>
           <span class="walk-name">«Золотая рыбка»</span>
@@ -512,7 +534,10 @@
       </figure>
 
       <figure class="walk-scene">
-        <img src="img/yasno.webp" alt="Ясно.Янино, квартал «Видный» — двор" loading="lazy">
+        <picture>
+          <source media="(max-width:700px)" srcset="img/walk/yasno-port.webp">
+          <img src="img/walk/yasno-2000.webp" alt="Ясно.Янино, квартал «Видный» — двор" width="2000" height="833" decoding="async" fetchpriority="low">
+        </picture>
         <figcaption>
           <span class="walk-kicker">Ясно.Янино · Всеволожск</span>
           <span class="walk-name">Квартал «Видный»</span>
@@ -520,9 +545,10 @@
         </figcaption>
       </figure>
 
+      <div class="walk-shade" aria-hidden="true"></div>
+      <div class="walk-grain" aria-hidden="true"></div>
       <div class="walk-hud">
-        <span>Прогулка по кварталам</span>
-        <span class="walk-count"><b id="walkNum">01</b> / 06</span>
+        <span class="walk-count"><b id="walkNum">01</b><span>/ 06</span></span>
       </div>
       <div class="walk-bar"><i id="walkBar"></i></div>
     </div>
@@ -629,48 +655,60 @@
     var numEl = document.getElementById('walkNum');
     var barEl = document.getElementById('walkBar');
     var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var target = 0, cur = 0, raf = null, inView = false;
+    var active = 0, inView = false, queued = false;
 
-    var compute = function(){
+    var setCounter = function(i){
+      if (!numEl) return;
+      var n = Math.min(N, Math.max(1, i + 1));
+      numEl.textContent = n < 10 ? '0' + n : '' + n;
+    };
+
+    var paint = function(){
       var rect = walk.getBoundingClientRect();
       var total = walk.offsetHeight - window.innerHeight;
       var p = total > 0 ? -rect.top / total : 0;
       p = Math.max(0, Math.min(1, p));
-      target = p * N;
-      if (barEl) barEl.style.width = (p * 100).toFixed(2) + '%';
-      var idx = Math.min(N, Math.max(1, Math.round(target) + 1));
-      if (numEl) numEl.textContent = idx < 10 ? '0' + idx : '' + idx;
-    };
+      var pos = p * N;
+      var i0 = Math.min(N - 1, Math.max(0, Math.floor(pos)));
 
-    var render = function(){
-      cur = target;
-      for (var i = 0; i < N; i++) {
-        var scene = scenes[i];
-        var local = cur - i;
-        var a = Math.max(0, Math.min(1, (0.58 - Math.abs(local)) / 0.12));
-        scene.style.opacity = a.toFixed(3);
-        scene.style.zIndex = String(Math.round(a * 100));
-        if (!reduce) {
-          var img = scene.firstElementChild;
-          if (img) img.style.transform = 'translate3d(' + (-local * 7).toFixed(2) + '%,' + (local * 1.6).toFixed(2) + '%,0) scale(' + (1.18 - a * 0.02).toFixed(3) + ')';
+      if (i0 !== active) {
+        scenes[active].classList.remove('on');
+        scenes[i0].classList.add('on');
+        active = i0;
+      }
+      setCounter(active);
+      if (barEl) barEl.style.width = (p * 100).toFixed(2) + '%';
+
+      if (!reduce) {
+        for (var i = 0; i < N; i++) {
+          var local = pos - (i + 0.5);
+          if (local > 0.5) local = 0.5;
+          else if (local < -0.5) local = -0.5;
+          var img = scenes[i].querySelector('img');
+          if (!img) continue;
+          var dir = (i % 2) ? -1 : 1;
+          var tx = (-local * 2 * dir).toFixed(2);
+          var ty = (local * 0.35).toFixed(2);
+          var sc = (1.055 - Math.abs(local) * 0.01).toFixed(3);
+          img.style.transform = 'translate3d(' + tx + '%,' + ty + '%,0) scale(' + sc + ')';
         }
       }
-      raf = null;
     };
 
-    var kick = function(){
-      compute();
-      if (!raf) raf = requestAnimationFrame(render);
+    var requestPaint = function(){
+      if (queued) return;
+      queued = true;
+      requestAnimationFrame(function(){ queued = false; paint(); });
     };
 
     new IntersectionObserver(function(entries){
       inView = entries[0].isIntersecting;
-      if (inView) kick();
+      if (inView) requestPaint();
     }, {threshold:0}).observe(walk);
 
-    window.addEventListener('scroll', function(){ if (inView) kick(); }, {passive:true});
-    window.addEventListener('resize', kick);
-    compute(); render();
+    window.addEventListener('scroll', function(){ if (inView) requestPaint(); }, {passive:true});
+    window.addEventListener('resize', requestPaint);
+    paint();
   }
 
   /* ---------- события: подтягиваем events.json ---------- */
