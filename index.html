@@ -1,232 +1,482 @@
-<!DOCTYPE html>
+﻿<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>AURA — цифровая визитка</title>
-<meta name="description" content="Современный одностраничный сайт. Минимум, скорость, стиль." />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>КВС — строительный холдинг Санкт-Петербурга</title>
+<meta name="description" content="Группа компаний «КВС» — полный цикл строительства в Санкт-Петербурге и Ленинградской области с 2003 года. Жилые кварталы, генподряд, собственные производства." />
+<meta name="theme-color" content="#F7F5F1" />
+<meta property="og:title" content="КВС — строим Петербург с 2003 года" />
+<meta property="og:description" content="Полный цикл: заказчик, генподряд, монолит, фасады, отделка. Жилые кварталы Санкт-Петербурга и Ленобласти." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="kvs-logo.svg" type="image/svg+xml" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Unbounded:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --bg:#07070b;
-    --bg2:#0d0d16;
-    --card:rgba(255,255,255,.04);
-    --stroke:rgba(255,255,255,.09);
-    --text:#eef0f6;
-    --muted:#9aa0b4;
-    --a:#7c5cff;
-    --b:#22d3ee;
-    --c:#ff4d8d;
-    --radius:20px;
-    --max:1120px;
+    --paper:#F7F5F1;
+    --paper-2:#EFEBE4;
+    --ink:#121212;
+    --ink-soft:#5c5a56;
+    --line:rgba(18,18,18,.14);
+    --line-strong:rgba(18,18,18,.35);
+    --accent:#F4691B;
+    --accent-deep:#D9530A;
+    --display:"Unbounded","Manrope",system-ui,sans-serif;
+    --text:"Manrope","Segoe UI",system-ui,sans-serif;
+    --pad:clamp(20px,4.5vw,64px);
+    --max:1440px;
+    --ease:cubic-bezier(.22,.61,.36,1);
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
+  @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
   body{
-    font-family:"Segoe UI",Inter,system-ui,-apple-system,Arial,sans-serif;
-    background:var(--bg);
-    color:var(--text);
-    line-height:1.6;
-    overflow-x:hidden;
-    -webkit-font-smoothing:antialiased;
+    background:var(--paper);color:var(--ink);font-family:var(--text);
+    font-size:16px;line-height:1.55;overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
   }
+  ::selection{background:var(--accent);color:#fff}
   a{color:inherit;text-decoration:none}
-  .wrap{width:min(100% - 40px, var(--max));margin-inline:auto}
+  img{display:block;max-width:100%}
+  button,input,textarea{font:inherit;color:inherit}
+  .wrap{width:min(100% - var(--pad)*2, var(--max));margin-inline:auto}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-size:11px;letter-spacing:.22em;text-transform:uppercase;font-weight:600;color:var(--ink-soft);
+  }
+  .eyebrow::before{content:"";width:9px;height:9px;background:var(--accent);display:inline-block;flex:none}
+  .h-xl,.h-lg,.h-md{font-family:var(--display);font-weight:600;letter-spacing:-.035em;text-wrap:balance;overflow-wrap:break-word}
+  .h-xl{font-size:clamp(40px,7.2vw,104px);line-height:.94}
+  .h-lg{font-size:clamp(28px,3.75vw,54px);line-height:1.04}
+  .h-md{font-size:clamp(22px,2.6vw,34px);line-height:1.12}
+  .accent{color:var(--accent)}
+  .muted{color:var(--ink-soft)}
+  .rule{height:1px;background:var(--line);border:0}
 
-  /* animated background */
-  .bg{position:fixed;inset:0;z-index:-2;background:
-    radial-gradient(1200px 800px at 80% -10%, rgba(124,92,255,.25), transparent 60%),
-    radial-gradient(900px 700px at -10% 30%, rgba(34,211,238,.16), transparent 55%),
-    radial-gradient(800px 600px at 50% 110%, rgba(255,77,141,.14), transparent 60%),
-    var(--bg);}
-  .blob{position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.5;pointer-events:none;animation:float 16s ease-in-out infinite}
-  .blob.one{width:380px;height:380px;background:var(--a);top:-120px;left:-80px}
-  .blob.two{width:320px;height:320px;background:var(--b);bottom:-100px;right:-60px;animation-delay:-6s}
-  @keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(40px,-30px) scale(1.12)}}
+  /* ---------- header ---------- */
+  .header{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    transition:background .35s var(--ease),border-color .35s var(--ease),padding .35s var(--ease);
+    border-bottom:1px solid transparent;
+  }
+  .header.solid{background:rgba(247,245,241,.88);backdrop-filter:blur(14px) saturate(1.2);border-bottom-color:var(--line)}
+  .header .bar{display:flex;align-items:center;justify-content:space-between;gap:24px;height:88px}
+  .header.solid .bar{height:70px}
+  .brand{display:flex;align-items:center;gap:13px}
+  .logo{width:40px;height:36px;object-fit:contain;flex:none}
+  .brand-txt{font-family:var(--text);font-size:10px;letter-spacing:.2em;text-transform:uppercase;font-weight:700;line-height:1.35;color:var(--ink)}
+  .brand-txt small{display:block;font-size:8.5px;letter-spacing:.14em;color:var(--ink-soft);font-weight:600;margin-top:2px}
+  @media(max-width:420px){.brand-txt{display:none}}
+  .nav{display:flex;align-items:center;gap:30px}
+  .nav a{font-size:13.5px;font-weight:500;position:relative;padding:4px 0;color:#2b2a27}
+  .nav a::after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--accent);transition:right .3s var(--ease)}
+  .nav a:hover::after{right:0}
+  .head-right{display:flex;align-items:center;gap:22px}
+  .phone{font-size:14px;font-weight:600;letter-spacing:.01em;white-space:nowrap}
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:10px;
+    padding:14px 22px;background:var(--accent);color:#fff;font-weight:600;font-size:13.5px;
+    border:1px solid var(--accent);cursor:pointer;
+    transition:background .25s var(--ease),color .25s var(--ease),transform .25s var(--ease);
+    white-space:nowrap;
+  }
+  .btn:hover{background:var(--ink);border-color:var(--ink);transform:translateY(-1px)}
+  .btn.ghost{background:transparent;color:var(--ink);border-color:var(--line-strong)}
+  .btn.ghost:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .btn .ar{transition:transform .25s var(--ease)}
+  .btn:hover .ar{transform:translateX(3px)}
+  .burger{display:none;width:44px;height:44px;background:none;border:1px solid var(--line-strong);cursor:pointer;position:relative}
+  .burger span{position:absolute;left:12px;right:12px;height:1.5px;background:var(--ink);transition:.3s var(--ease)}
+  .burger span:nth-child(1){top:16px}
+  .burger span:nth-child(2){top:22px}
+  .burger span:nth-child(3){top:28px}
+  .burger.open span:nth-child(1){top:22px;transform:rotate(45deg)}
+  .burger.open span:nth-child(2){opacity:0}
+  .burger.open span:nth-child(3){top:22px;transform:rotate(-45deg)}
 
-  /* nav */
-  header{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px);background:rgba(7,7,11,.55);border-bottom:1px solid transparent;transition:.3s}
-  header.scrolled{border-bottom-color:var(--stroke)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:70px}
-  .logo{font-weight:800;letter-spacing:.5px;font-size:20px;display:flex;align-items:center;gap:9px}
-  .logo i{width:12px;height:12px;border-radius:4px;background:linear-gradient(135deg,var(--a),var(--b));display:inline-block;box-shadow:0 0 18px var(--a)}
-  .links{display:flex;gap:28px;font-size:15px;color:var(--muted)}
-  .links a{transition:.2s}
-  .links a:hover{color:#fff}
-  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;border:1px solid var(--stroke);transition:.25s;cursor:pointer}
-  .btn.primary{background:linear-gradient(135deg,var(--a),var(--b));color:#07070b;border:0;box-shadow:0 10px 30px rgba(124,92,255,.35)}
-  .btn.primary:hover{transform:translateY(-2px);box-shadow:0 16px 40px rgba(124,92,255,.5)}
-  .btn.ghost:hover{background:var(--card);border-color:rgba(255,255,255,.2)}
-  .burger{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
+  /* ---------- hero ---------- */
+  .hero{padding-top:clamp(108px,14vh,160px);position:relative}
+  .hero-grid{display:grid;grid-template-columns:1.06fr .94fr;gap:clamp(24px,4vw,56px);align-items:end}
+  .hero-copy{padding-bottom:clamp(16px,3vw,34px)}
+  .hero h1{margin:22px 0 26px}
+  .hero h1 .word{display:inline-block;position:relative}
+  .hero-lead{max-width:46ch;font-size:clamp(15px,1.25vw,18px);color:var(--ink-soft);line-height:1.65}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+  .hero-media{position:relative;align-self:stretch;min-height:clamp(360px,52vw,620px)}
+  .hero-media .frame{position:absolute;inset:0;overflow:hidden;background:var(--paper-2)}
+  .hero-media img{width:100%;height:100%;object-fit:cover;filter:saturate(.92) contrast(1.03);transition:transform 1.2s var(--ease)}
+  .hero-media:hover img{transform:scale(1.035)}
+  .hero-media .tag{
+    position:absolute;left:0;bottom:0;background:var(--accent);color:#fff;
+    padding:14px 18px;font-size:11px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;
+    display:flex;align-items:center;gap:10px;
+  }
+  .hero-media .tag::before{content:"";width:6px;height:6px;border-radius:50%;background:#fff;animation:blink 2.4s infinite}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .hero-media .corner{position:absolute;right:-1px;top:-1px;width:76px;height:76px;border-left:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(247,245,241,.85);backdrop-filter:blur(6px);display:grid;place-items:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);font-weight:600}
 
-  /* hero */
-  .hero{padding:110px 0 80px;position:relative}
-  .hero h1{font-size:clamp(40px,7vw,76px);line-height:1.05;letter-spacing:-2px;font-weight:800;max-width:16ch}
-  .grad{background:linear-gradient(90deg,var(--a),var(--b) 55%,var(--c));-webkit-background-clip:text;background-clip:text;color:transparent}
-  .hero p{margin-top:22px;color:var(--muted);font-size:clamp(16px,2vw,19px);max-width:52ch}
-  .cta{display:flex;gap:14px;margin-top:34px;flex-wrap:wrap}
-  .badge{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted);border:1px solid var(--stroke);background:var(--card);padding:7px 13px;border-radius:999px;margin-bottom:26px}
-  .dot{width:7px;height:7px;border-radius:50%;background:#2ecc71;box-shadow:0 0 10px #2ecc71}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:clamp(28px,5vw,54px);border-top:1px solid var(--line)}
+  .stat{padding:26px 22px 0 0;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat b{display:block;font-family:var(--display);font-weight:600;font-size:clamp(30px,3.4vw,46px);letter-spacing:-.04em;line-height:1}
+  .stat b i{font-style:normal;color:var(--accent);font-size:.62em;margin-left:2px}
+  .stat span{display:block;margin-top:10px;font-size:12.5px;color:var(--ink-soft);max-width:22ch}
 
-  /* stats */
-  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:70px}
-  .stat{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:26px}
-  .stat b{display:block;font-size:34px;letter-spacing:-1px}
-  .stat span{color:var(--muted);font-size:14px}
+  /* ---------- marquee ---------- */
+  .marquee{background:var(--ink);color:#EDE9E2;margin-top:clamp(40px,6vw,84px);overflow:hidden;border-block:1px solid #000}
+  .marquee-track{display:flex;gap:0;width:max-content;animation:slide 34s linear infinite}
+  .marquee:hover .marquee-track{animation-play-state:paused}
+  .marquee span{display:inline-flex;align-items:center;gap:26px;padding:17px 26px;font-size:12px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap;font-weight:500}
+  .marquee span::after{content:"✳";color:var(--accent);font-size:14px}
+  @keyframes slide{to{transform:translateX(-50%)}}
+  @media(prefers-reduced-motion:reduce){.marquee-track{animation:none}}
 
-  /* sections */
-  section{padding:90px 0}
-  .eyebrow{color:var(--b);font-weight:700;font-size:13px;letter-spacing:2px;text-transform:uppercase}
-  h2{font-size:clamp(28px,4vw,44px);letter-spacing:-1px;margin:10px 0 14px;font-weight:800}
-  .lead{color:var(--muted);max-width:55ch}
-  .grid{display:grid;gap:18px;margin-top:44px}
-  .g3{grid-template-columns:repeat(3,1fr)}
-  .card{background:var(--card);border:1px solid var(--stroke);border-radius:var(--radius);padding:28px;transition:.3s}
-  .card:hover{transform:translateY(-6px);border-color:rgba(124,92,255,.5);background:rgba(124,92,255,.06)}
-  .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:22px;background:linear-gradient(135deg,rgba(124,92,255,.25),rgba(34,211,238,.18));border:1px solid var(--stroke);margin-bottom:18px}
-  .card h3{font-size:19px;margin-bottom:8px}
-  .card p{color:var(--muted);font-size:15px}
+  /* ---------- sections ---------- */
+  section{padding-block:clamp(64px,9vw,128px)}
+  .section-head{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,56px);align-items:end;margin-bottom:clamp(32px,4.5vw,64px)}
+  .section-head>*{min-width:0}
+  .section-head p{color:var(--ink-soft);max-width:44ch;font-size:15.5px}
+  .section-head .titles{max-width:none}
 
-  /* showcase */
-  .shots{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:44px}
-  .shot{aspect-ratio:16/10;border-radius:var(--radius);border:1px solid var(--stroke);position:relative;overflow:hidden;background:
-    radial-gradient(600px 300px at 20% 10%,rgba(124,92,255,.35),transparent 60%),
-    radial-gradient(500px 300px at 90% 90%,rgba(34,211,238,.3),transparent 60%),var(--bg2);
-    display:grid;place-items:center;transition:.35s}
-  .shot:hover{transform:scale(1.02)}
-  .shot span{font-weight:700;letter-spacing:2px;color:rgba(255,255,255,.75);font-size:14px;text-transform:uppercase}
+  /* about */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:start}
+  .about-copy p+p{margin-top:18px}
+  .about-copy p{color:var(--ink-soft);font-size:15.5px;line-height:1.72}
+  .about-copy strong{color:var(--ink);font-weight:600}
+  .about-media{position:relative}
+  .about-media img{width:100%;height:clamp(300px,40vw,520px);object-fit:cover;filter:grayscale(.15)}
+  .about-media figcaption{margin-top:12px;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);display:flex;justify-content:space-between;gap:12px}
+  .pillars{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:clamp(28px,4vw,48px)}
+  .pillar{background:var(--paper);padding:24px}
+  .pillar b{font-family:var(--display);font-size:15px;font-weight:600;display:block;margin-bottom:8px}
+  .pillar span{font-size:13px;color:var(--ink-soft);line-height:1.55}
 
-  /* contact */
-  .contact{background:linear-gradient(180deg,transparent,rgba(124,92,255,.07));border-top:1px solid var(--stroke);border-bottom:1px solid var(--stroke)}
-  .contact-box{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
-  .contact h2{margin:0}
+  /* projects */
+  .projects{background:var(--paper-2);border-block:1px solid var(--line)}
+  .proj-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:clamp(20px,3vw,40px)}
+  .card{display:flex;flex-direction:column;group:1}
+  .card-media{position:relative;overflow:hidden;aspect-ratio:16/10;background:#dcd7cf}
+  .card-media img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease),filter .5s var(--ease)}
+  .card:hover .card-media img{transform:scale(1.04)}
+  .card-media .badge{position:absolute;top:14px;left:14px;background:var(--paper);padding:7px 11px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;font-weight:600}
+  .card-media .badge.hot{background:var(--accent);color:#fff}
+  .card-body{display:grid;grid-template-columns:1fr auto;gap:8px 18px;padding-top:18px}
+  .card-body h3{font-family:var(--display);font-weight:600;font-size:clamp(18px,1.7vw,23px);letter-spacing:-.02em;grid-column:1/-1}
+  .card-meta{font-size:12.5px;color:var(--ink-soft);display:flex;gap:14px;flex-wrap:wrap}
+  .card-meta i{font-style:normal;color:var(--ink);font-weight:600}
+  .card-price{text-align:right;font-family:var(--display);font-size:16px;font-weight:600;white-space:nowrap}
+  .card-price small{display:block;font-family:var(--text);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-top:3px}
+  .link-more{display:inline-flex;align-items:center;gap:9px;margin-top:clamp(28px,4vw,46px);font-weight:600;font-size:14px;border-bottom:1.5px solid var(--ink);padding-bottom:4px;transition:.25s}
+  .link-more:hover{color:var(--accent);border-color:var(--accent);gap:14px}
 
-  footer{padding:40px 0;color:var(--muted);font-size:14px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  /* steps */
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--line)}
+  .step{padding:26px 24px 0 0;border-right:1px solid var(--line);position:relative}
+  .step:last-child{border-right:0}
+  .step .num{font-family:var(--display);font-weight:500;font-size:13px;color:var(--accent);letter-spacing:.06em}
+  .step h3{font-family:var(--display);font-size:17px;font-weight:600;margin:18px 0 10px;letter-spacing:-.015em}
+  .step p{font-size:13px;color:var(--ink-soft);line-height:1.6}
+
+  /* quote */
+  .quote{background:var(--ink);color:#F2EFE9}
+  .quote .inner{padding-block:clamp(56px,8vw,110px);text-align:center}
+  .quote .eyebrow{color:#9c9890;justify-content:center}
+  .quote blockquote{font-family:var(--display);font-weight:600;font-size:clamp(28px,5.2vw,72px);line-height:1.02;letter-spacing:-.04em;margin:24px auto 0;max-width:22ch;text-wrap:balance}
+  .quote .by{margin-top:26px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#8f8b83}
 
   /* reveal */
-  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease,transform .7s ease}
+  .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
   .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}}
 
-  @media(max-width:860px){
-    .links{position:fixed;inset:70px 0 auto 0;background:rgba(7,7,11,.97);flex-direction:column;padding:24px 30px;gap:18px;transform:translateY(-120%);transition:.35s;border-bottom:1px solid var(--stroke)}
-    .links.open{transform:none}
+  /* mobile */
+  @media(max-width:1024px){
+    .nav,.phone{display:none}
+    .head-right .btn{display:none}
     .burger{display:block}
-    .stats,.g3,.shots{grid-template-columns:1fr}
-    .hero{padding-top:70px}
-    .nav .btn.ghost{display:none}
+    .hero-grid{grid-template-columns:1fr;gap:36px}
+    .hero-media{min-height:52vw}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2n){border-right:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line);padding-top:22px}
+    .section-head{grid-template-columns:1fr}
+    .about{grid-template-columns:1fr}
+    .proj-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:repeat(2,1fr)}
+    .step:nth-child(2n){border-right:0}
+    .step:nth-child(n+3){border-top:1px solid var(--line);padding-top:22px;margin-top:22px}
   }
-  @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+  @media(max-width:560px){
+    .stats{grid-template-columns:1fr}
+    .stat{border-right:0;padding:18px 0 0}
+    .stat+.stat{border-top:1px solid var(--line);margin-top:0}
+    .steps{grid-template-columns:1fr}
+    .step{border-right:0;padding:22px 0 0}
+    .step+.step{border-top:1px solid var(--line);margin-top:0}
+    .hero-media{min-height:70vw}
+  }
+  .mobile-menu{
+    position:fixed;inset:0;z-index:55;background:var(--paper);padding:110px var(--pad) 40px;
+    display:flex;flex-direction:column;gap:4px;
+    transform:translateY(-102%);transition:transform .45s var(--ease);
+  }
+  .mobile-menu.open{transform:none}
+  .mobile-menu a{font-family:var(--display);font-size:clamp(24px,7vw,34px);padding:12px 0;border-bottom:1px solid var(--line)}
+  .mobile-menu .mm-foot{margin-top:auto;font-size:13px;color:var(--ink-soft)}
 </style>
 </head>
 <body>
-<div class="bg"></div>
-<div class="blob one"></div>
-<div class="blob two"></div>
 
-<header id="header">
-  <div class="wrap nav">
-    <a class="logo" href="#top"><i></i>AURA</a>
-    <nav class="links" id="links">
-      <a href="#about">О сайте</a>
-      <a href="#features">Возможности</a>
-      <a href="#work">Работы</a>
-      <a href="#contact">Контакты</a>
+<header class="header" id="header">
+  <div class="wrap bar">
+    <a class="brand" href="#top" aria-label="КВС — на главную">
+      <img class="logo" src="kvs-logo.svg" alt="КВС" width="40" height="36">
+      <span class="brand-txt">строительный холдинг<small>Санкт-Петербург · с 2003</small></span>
+    </a>
+    <nav class="nav" aria-label="Основная навигация">
+      <a href="#projects">Проекты</a>
+      <a href="#company">Компания</a>
+      <a href="#process">Как купить</a>
     </nav>
-    <div style="display:flex;align-items:center;gap:12px">
-      <a class="btn ghost" href="#contact">Связаться</a>
-      <button class="burger" id="burger" aria-label="Меню">☰</button>
+    <div class="head-right">
+      <a class="btn" href="#projects">Подобрать квартиру <span class="ar">→</span></a>
+      <button class="burger" id="burger" aria-label="Меню" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
 </header>
 
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#projects">Проекты</a>
+  <a href="#company">Компания</a>
+  <a href="#process">Как купить</a>
+</div>
+
 <main id="top">
-  <section class="hero wrap">
-    <div class="badge"><span class="dot"></span> Доступен для новых проектов</div>
-    <h1>Делаем <span class="grad">цифровое</span> по-другому.</h1>
-    <p>Это стартовый шаблон современного сайта. Быстрый, адаптивный, без лишнего мусора. Замени текст, цвета и блоки — и получится твоя визитка.</p>
-    <div class="cta">
-      <a class="btn primary" href="#work">Смотреть работы →</a>
-      <a class="btn ghost" href="#about">Узнать больше</a>
-    </div>
 
-    <div class="stats reveal">
-      <div class="stat"><b>100</b><span>баллов Lighthouse в планах</span></div>
-      <div class="stat"><b>0</b><span>библиотек и зависимостей</span></div>
-      <div class="stat"><b>1</b><span>файл, чтобы всё работало</span></div>
-    </div>
-  </section>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">Санкт-Петербург · с 2003 года</div>
+          <h1 class="h-xl">Строим<br>город, в котором <span class="accent">живут</span></h1>
+          <p class="hero-lead">Полный цикл: от проекта и монолита до фасадов, отделки и управления домом. Собственные службы заказчика и генподряда — поэтому сроки держим, а качество проверяем сами.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">Смотреть проекты <span class="ar">→</span></a>
+            <a class="btn ghost" href="#company">О компании</a>
+          </div>
+        </div>
 
-  <section id="about" class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">О сайте</div>
-      <h2>Минимум, который выглядит дорого.</h2>
-      <p class="lead">Одностраничник на чистом HTML, CSS и JavaScript. Никакой сборки, Node.js и лишних зависимостей — открывается прямо в браузере и бесплатно хостится на GitHub Pages.</p>
-    </div>
-  </section>
-
-  <section id="features" class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Возможности</div>
-      <h2>Что уже внутри.</h2>
-      <p class="lead">Готовые блоки, которые можно оставить или переписать под себя.</p>
-    </div>
-    <div class="grid g3">
-      <div class="card reveal"><div class="ico">⚡</div><h3>Скорость</h3><p>Ноль внешних скриптов. Один файл, мгновенная загрузка.</p></div>
-      <div class="card reveal"><div class="ico">📱</div><h3>Адаптив</h3><p>Корректно выглядит на телефоне, планшете и десктопе.</p></div>
-      <div class="card reveal"><div class="ico">🎨</div><h3>Стиль</h3><p>Тёмная тема, градиенты, стекло и плавные анимации.</p></div>
-      <div class="card reveal"><div class="ico">✨</div><h3>Анимации</h3><p>Появление блоков при скролле и лёгкий параллакс-эффект.</p></div>
-      <div class="card reveal"><div class="ico">🔍</div><h3>SEO-база</h3><p>Заголовок, описание и семантика уже на месте.</p></div>
-      <div class="card reveal"><div class="ico">🧩</div><h3>Простота</h3><p>Меняй текст и цвета в одном файле. Без сборки.</p></div>
-    </div>
-  </section>
-
-  <section id="work" class="wrap">
-    <div class="reveal">
-      <div class="eyebrow">Работы</div>
-      <h2>Место под проект.</h2>
-      <p class="lead">Замени эти блоки на скриншоты, клипы или ссылки на свои проекты.</p>
-    </div>
-    <div class="shots">
-      <div class="shot reveal"><span>Project 01</span></div>
-      <div class="shot reveal"><span>Project 02</span></div>
-      <div class="shot reveal"><span>Project 03</span></div>
-      <div class="shot reveal"><span>Project 04</span></div>
-    </div>
-  </section>
-
-  <section id="contact" class="contact">
-    <div class="wrap contact-box reveal">
-      <div>
-        <div class="eyebrow">Контакты</div>
-        <h2>Давай сделаем что-то крутое.</h2>
+        <figure class="hero-media">
+          <div class="frame">
+            <img src="img/hero.webp" alt="Квартал бизнес-класса М36 вечером" width="1427" height="594" fetchpriority="high">
+          </div>
+          <div class="corner">01 / 08</div>
+          <div class="tag">Строим мир — строим отношения</div>
+        </figure>
       </div>
-      <div class="cta" style="margin:0">
-        <a class="btn primary" href="https://t.me/your_nick" target="_blank" rel="noopener">Telegram →</a>
-        <a class="btn ghost" href="mailto:you@example.com">Почта</a>
+
+      <div class="stats reveal">
+        <div class="stat"><b>23<i>года</i></b><span>на рынке Петербурга и Ленобласти</span></div>
+        <div class="stat"><b>10<i>ЖК</i></b><span>объектов в продаже сейчас</span></div>
+        <div class="stat"><b>5<i>районов</i></b><span>строим в городе и области</span></div>
+        <div class="stat"><b>100<i>%</i></b><span>цикл — от котлована до УК</span></div>
       </div>
+    </div>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Монолит</span><span>Фасады</span><span>Кровля</span><span>Отделка</span><span>Генподряд</span><span>Геодезия</span><span>Испытательная лаборатория</span><span>Управление недвижимостью</span>
+        <span>Монолит</span><span>Фасады</span><span>Кровля</span><span>Отделка</span><span>Генподряд</span><span>Геодезия</span><span>Испытательная лаборатория</span><span>Управление недвижимостью</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="company">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="titles">
+          <div class="eyebrow">Компания</div>
+          <h2 class="h-lg" style="margin-top:16px">Холдинг полного цикла</h2>
+        </div>
+        <p>Мы начинали в 2003 году как подрядная организация. Сегодня «КВС» — один из крупнейших строительных холдингов Петербурга и области: проектируем, строим, продаём и обслуживаем.</p>
+      </div>
+
+      <div class="about">
+        <div class="about-copy reveal">
+          <p>В состав холдинга входят <strong>собственные службы заказчика и генерального подрядчика</strong>. Монолитные, каменные, кровельные, фасадные и отделочные работы выполняют профильные управления — без случайных субподрядчиков.</p>
+          <p>Точность обеспечивают <strong>геодезический отдел и собственная испытательная лаборатория</strong>: каждый этап фиксируется и проверяется до того, как его примет следующий.</p>
+          <p>После сдачи объект не остаётся без присмотра — за комфорт отвечают <strong>«КВС-Сервис»</strong> и <strong>«КВС-Безопасность»</strong>, а торговую инфраструктуру кварталов развивает управление недвижимостью.</p>
+
+          <div class="pillars">
+            <div class="pillar"><b>Заказчик и генподряд</b><span>Один центр ответственности за сроки и качество.</span></div>
+            <div class="pillar"><b>Свои производства</b><span>Монолит, камень, кровля, фасады, отделка.</span></div>
+            <div class="pillar"><b>Контроль</b><span>Геодезия и испытательная лаборатория на площадке.</span></div>
+            <div class="pillar"><b>После сдачи</b><span>УК, безопасность и коммерческая инфраструктура.</span></div>
+          </div>
+        </div>
+
+        <figure class="about-media reveal">
+          <img src="img/about.webp" alt="Жилой квартал бизнес-класса B15 в Санкт-Петербурге" width="1427" height="594" loading="lazy">
+          <figcaption><span>Квартал B15 · Санкт-Петербург</span><span>СПб</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROJECTS -->
+  <section class="projects" id="projects">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="titles">
+          <div class="eyebrow">Объекты в продаже</div>
+          <h2 class="h-lg" style="margin-top:16px">Кварталы, а не просто дома</h2>
+        </div>
+        <p>Бизнес- и комфорт-класс в Петербурге и области. Во дворах — своя инфраструктура, а не парковка под окнами.</p>
+      </div>
+
+      <div class="proj-grid">
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/m36.webp" alt="Квартал бизнес-класса М36" loading="lazy">
+            <span class="badge hot">Старт продаж</span>
+          </div>
+          <div class="card-body">
+            <h3>М36 · квартал бизнес-класса</h3>
+            <div class="card-meta"><span>Московский р-н</span><span>Сдача — I кв. 2029</span></div>
+            <div class="card-price">от 11,14 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/kurskaya.webp" alt="Дом на Курской — кирпичные фасады" loading="lazy">
+            <span class="badge">Бизнес-класс</span>
+          </div>
+          <div class="card-body">
+            <h3>Дом на Курской</h3>
+            <div class="card-meta"><span>Обводный канал</span><span>Сдача — I кв. 2028</span></div>
+            <div class="card-price">от 14,98 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/dubrovsky.webp" alt="Жилой квартал Дубровский — двор с детской площадкой" loading="lazy">
+            <span class="badge hot">Старт продаж</span>
+          </div>
+          <div class="card-body">
+            <h3>Дубровский · 3 очередь</h3>
+            <div class="card-meta"><span>Пушкин</span><span>Сдача — IV кв. 2028</span></div>
+            <div class="card-price">от 7,60 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/yugtaun.webp" alt="ЮгТаун, квартал «Канада» — благоустроенный двор" loading="lazy">
+            <span class="badge">Комфорт</span>
+          </div>
+          <div class="card-body">
+            <h3>ЮгТаун · квартал «Канада»</h3>
+            <div class="card-meta"><span>Звёздная</span><span>Сдача — III кв. 2028</span></div>
+            <div class="card-price">от 7,21 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/lyubograd.webp" alt="Любоград, квартал «Золотая рыбка» — фасады и двор" loading="lazy">
+            <span class="badge">Комфорт</span>
+          </div>
+          <div class="card-body">
+            <h3>Любоград · «Золотая рыбка»</h3>
+            <div class="card-meta"><span>Петродворцовый р-н</span><span>Сдача — IV кв. 2027</span></div>
+            <div class="card-price">от 7,79 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+
+        <a class="card reveal" href="#projects">
+          <div class="card-media">
+            <img src="img/yasno.webp" alt="Ясно.Янино, квартал «Видный» — двор с площадкой" loading="lazy">
+            <span class="badge">Область</span>
+          </div>
+          <div class="card-body">
+            <h3>Ясно.Янино · «Видный»</h3>
+            <div class="card-meta"><span>Всеволожский р-н</span><span>Сдача — IV кв. 2028</span></div>
+            <div class="card-price">от 5,17 млн ₽<small>за квартиру</small></div>
+          </div>
+        </a>
+      </div>
+
+      <a class="link-more" href="#projects">Все объекты и шоурумы <span class="ar">→</span></a>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section id="process">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <div class="titles">
+          <div class="eyebrow">Как купить</div>
+          <h2 class="h-lg" style="margin-top:16px">Четыре шага</h2>
+        </div>
+        <p>Помогаем выбрать квартиру, проверить документы и оформить сделку. Ипотека, рассрочка, субсидии и материнский капитал — на месте.</p>
+      </div>
+
+      <div class="steps reveal">
+        <div class="step"><div class="num">01</div><h3>Подбор</h3><p>Смотрим планировки, этаж, вид и срок сдачи. Онлайн или в шоуруме.</p></div>
+        <div class="step"><div class="num">02</div><h3>Бронь</h3><p>Фиксируем квартиру и цену. Показываем все условия договора без мелкого шрифта.</p></div>
+        <div class="step"><div class="num">03</div><h3>Сделка</h3><p>Аккредитив, ипотека или рассрочка. Юристы проверяют документы вместе с вами.</p></div>
+        <div class="step"><div class="num">04</div><h3>Ключи</h3><p>Передача в срок, гарантия и управляющая компания, которая уже знает дом.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- QUOTE -->
+  <section class="quote">
+    <div class="wrap inner">
+      <div class="eyebrow">Принцип</div>
+      <blockquote>Строим мир — <span class="accent">строим отношения</span></blockquote>
+      <div class="by">Группа компаний «КВС»</div>
     </div>
   </section>
 </main>
 
-<footer class="wrap">
-  <span>© <span id="year"></span> AURA. Все права защищены.</span>
-  <span>Сделано вручную · GitHub Pages</span>
-</footer>
-
 <script>
-  const header = document.getElementById('header');
-  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+(function(){
+  var header = document.getElementById('header');
+  var onScroll = function(){ header.classList.toggle('solid', window.scrollY > 24); };
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
 
-  const burger = document.getElementById('burger');
-  const links = document.getElementById('links');
-  burger.addEventListener('click', () => links.classList.toggle('open'));
-  links.querySelectorAll('a').forEach(a => a.addEventListener('click', () => links.classList.remove('open')));
+  var burger = document.getElementById('burger');
+  var menu = document.getElementById('mobileMenu');
+  burger.addEventListener('click', function(){
+    var open = menu.classList.toggle('open');
+    burger.classList.toggle('open', open);
+    burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+    document.body.style.overflow = open ? 'hidden' : '';
+  });
+  menu.querySelectorAll('a').forEach(function(a){
+    a.addEventListener('click', function(){
+      menu.classList.remove('open'); burger.classList.remove('open');
+      burger.setAttribute('aria-expanded','false'); document.body.style.overflow='';
+    });
+  });
 
-  document.getElementById('year').textContent = new Date().getFullYear();
-
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-  }, {threshold: .14});
-  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, {threshold:.12, rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+})();
 </script>
 </body>
 </html>
+
+
+
+
