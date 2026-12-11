@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-11T11:48:14.022Z",
+  "updated": "2026-12-11T13:48:13.774Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Коммерческий директор «КВС» встретилась со студентами Школы дизайна ВШЭ",
+      "date": "11 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/kommercheskiy-direktor-kvs-vstretilas-so-studentami-shkoly-dizayna-vshe/",
+      "logo": ""
+    },
     {
       "title": "Изменения в графике работы 15 декабря",
       "date": "11 декабря 2026",
       "url": "https://kvsspb.ru/novosti/izmeneniya-v-grafike-raboty-15-dekabrya/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Не хватает на первый взнос? Мы добавим!",
@@ -30,12 +36,6 @@
       "title": "Первый год ипотеки от 1 500 рублей в месяц!",
       "date": "7 декабря 2026",
       "url": "https://kvsspb.ru/novosti/pervyy-god-ipoteki-ot-1-500-rubley-v-mesyats/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Семейная ипотека со ставкой 3,5% для всех!",
-      "date": "7 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/semeynaya-ipoteka-so-stavkoy-3-5-dlya-vsekh/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
