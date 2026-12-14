@@ -1,12 +1,30 @@
 {
-  "updated": "2026-12-11T13:48:13.774Z",
+  "updated": "2026-12-14T13:18:20.474Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "У «Крестов» появился официальный сайт",
+      "date": "14 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/u-krestov-poyavilsya-ofitsialnyy-sayt/",
+      "logo": ""
+    },
+    {
+      "title": "Итоги невероятной недели Соседского центра «КВС»!",
+      "date": "14 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-1226/",
+      "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
+    },
+    {
+      "title": "«КВС» — в топ-20 застройщиков России!",
+      "date": "13 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/kvs-v-top-20-zastroyshchikov-rossii/",
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
+    },
     {
       "title": "Коммерческий директор «КВС» встретилась со студентами Школы дизайна ВШЭ",
       "date": "11 декабря 2026",
       "url": "https://kvsspb.ru/novosti/kommercheskiy-direktor-kvs-vstretilas-so-studentami-shkoly-dizayna-vshe/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Изменения в графике работы 15 декабря",
@@ -19,24 +37,6 @@
       "date": "10 декабря 2026",
       "url": "https://kvsspb.ru/novosti/ne-khvataet-na-pervyy-vznos-my-dobavim/",
       "logo": "https://kvsspb.ru/upload/iblock/5a9/wnz4381tp0m109z2t4h2lfdioh7qm5hk.svg"
-    },
-    {
-      "title": "Обменяйте квартиру на более просторную с ГК «КВС»!",
-      "date": "10 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/obmenyayte-kvartiru-na-bolee-prostornuyu-s-gk-kvs-/",
-      "logo": "https://kvsspb.ru/upload/iblock/5a9/wnz4381tp0m109z2t4h2lfdioh7qm5hk.svg"
-    },
-    {
-      "title": "В «Любограде» открыты новые трамвайные остановки",
-      "date": "8 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/v-lyubograde-otkryty-novye-tramvaynye-ostanovki/",
-      "logo": "https://kvsspb.ru/upload/iblock/c5e/2sbzurcrtkyddqfdqak46ot30kqitgm2.svg"
-    },
-    {
-      "title": "Первый год ипотеки от 1 500 рублей в месяц!",
-      "date": "7 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/pervyy-god-ipoteki-ot-1-500-rubley-v-mesyats/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
 }
