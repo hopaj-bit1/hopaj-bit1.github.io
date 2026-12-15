@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-14T13:18:20.474Z",
+  "updated": "2026-12-15T12:48:12.984Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Новый подкаст: идеальный интерьер без масштабного ремонта",
+      "date": "15 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/novyy-podkast-idealnyy-interer-bez-masshtabnogo-remonta/",
+      "logo": ""
+    },
     {
       "title": "У «Крестов» появился официальный сайт",
       "date": "14 декабря 2026",
       "url": "https://kvsspb.ru/novosti/u-krestov-poyavilsya-ofitsialnyy-sayt/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Итоги невероятной недели Соседского центра «КВС»!",
@@ -31,12 +37,6 @@
       "date": "11 декабря 2026",
       "url": "https://kvsspb.ru/novosti/izmeneniya-v-grafike-raboty-15-dekabrya/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Не хватает на первый взнос? Мы добавим!",
-      "date": "10 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/ne-khvataet-na-pervyy-vznos-my-dobavim/",
-      "logo": "https://kvsspb.ru/upload/iblock/5a9/wnz4381tp0m109z2t4h2lfdioh7qm5hk.svg"
     }
   ]
 }
