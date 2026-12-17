@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-15T13:18:12.194Z",
+  "updated": "2026-12-17T14:48:12.458Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "ГК «КВС» — партнёр года ВТБ!",
+      "date": "17 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/gk-kvs-partnyer-goda-vtb/",
+      "logo": ""
+    },
     {
       "title": "Ход строительства объектов «КВС» на 15 декабря: ключевые этапы, актуальные фото",
       "date": "15 декабря 2026",
       "url": "https://kvsspb.ru/novosti/khod-stroitelstva-obektov-kvs-na-15-dekabrya-klyuchevye-etapy-aktualnye-foto-/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Новый подкаст: идеальный интерьер без масштабного ремонта",
@@ -30,12 +36,6 @@
       "title": "«КВС» — в топ-20 застройщиков России!",
       "date": "13 декабря 2026",
       "url": "https://kvsspb.ru/novosti/kvs-v-top-20-zastroyshchikov-rossii/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Коммерческий директор «КВС» встретилась со студентами Школы дизайна ВШЭ",
-      "date": "11 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/kommercheskiy-direktor-kvs-vstretilas-so-studentami-shkoly-dizayna-vshe/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
