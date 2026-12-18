@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-17T14:48:12.458Z",
+  "updated": "2026-12-18T11:19:33.355Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "ГК «КВС» — в топ-3 строительных компаний Северо-Запада в медиарейтинге!",
+      "date": "18 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/gk-kvs-v-top-3-stroitelnykh-kompaniy-severo-zapada-v-mediareytinge/",
+      "logo": ""
+    },
     {
       "title": "ГК «КВС» — партнёр года ВТБ!",
       "date": "17 декабря 2026",
       "url": "https://kvsspb.ru/novosti/gk-kvs-partnyer-goda-vtb/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Ход строительства объектов «КВС» на 15 декабря: ключевые этапы, актуальные фото",
@@ -31,12 +37,6 @@
       "date": "14 декабря 2026",
       "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-1226/",
       "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
-    },
-    {
-      "title": "«КВС» — в топ-20 застройщиков России!",
-      "date": "13 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/kvs-v-top-20-zastroyshchikov-rossii/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
 }
