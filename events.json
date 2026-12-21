@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-21T11:13:34.869Z",
+  "updated": "2026-12-21T12:48:12.565Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Итоги невероятной недели Соседского центра «КВС»!",
+      "date": "21 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-211226/",
+      "logo": ""
+    },
     {
       "title": "TrendAgent — лидер среди агрегаторов-партнеров «КВС» в 2026 году!",
       "date": "21 декабря 2026",
       "url": "https://kvsspb.ru/novosti/trendagent-lider-sredi-agregatorov-partnerov-kvs-v-2026-godu/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "ГК «КВС» — в топ-3 строительных компаний Северо-Запада в медиарейтинге!",
@@ -30,12 +36,6 @@
       "title": "Новый подкаст: идеальный интерьер без масштабного ремонта",
       "date": "15 декабря 2026",
       "url": "https://kvsspb.ru/novosti/novyy-podkast-idealnyy-interer-bez-masshtabnogo-remonta/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "У «Крестов» появился официальный сайт",
-      "date": "14 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/u-krestov-poyavilsya-ofitsialnyy-sayt/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
