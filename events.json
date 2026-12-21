@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-18T11:19:33.355Z",
+  "updated": "2026-12-21T11:13:34.869Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "TrendAgent — лидер среди агрегаторов-партнеров «КВС» в 2026 году!",
+      "date": "21 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/trendagent-lider-sredi-agregatorov-partnerov-kvs-v-2026-godu/",
+      "logo": ""
+    },
     {
       "title": "ГК «КВС» — в топ-3 строительных компаний Северо-Запада в медиарейтинге!",
       "date": "18 декабря 2026",
       "url": "https://kvsspb.ru/novosti/gk-kvs-v-top-3-stroitelnykh-kompaniy-severo-zapada-v-mediareytinge/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "ГК «КВС» — партнёр года ВТБ!",
@@ -31,12 +37,6 @@
       "date": "14 декабря 2026",
       "url": "https://kvsspb.ru/novosti/u-krestov-poyavilsya-ofitsialnyy-sayt/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Итоги невероятной недели Соседского центра «КВС»!",
-      "date": "14 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-1226/",
-      "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
     }
   ]
 }
