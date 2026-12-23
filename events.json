@@ -1,12 +1,24 @@
 {
-  "updated": "2026-12-22T13:18:51.593Z",
+  "updated": "2026-12-23T12:18:12.452Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "ГК «КВС» — платиновый партнер Сбера по итогам 2026 года!",
+      "date": "23 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/gk-kvs-platinovyy-partner-sbera-po-itogam-2026-goda/",
+      "logo": ""
+    },
+    {
+      "title": "Новогоднее волшебство в кварталах «КВС»!",
+      "date": "23 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/novogodnee-volshebstvo-v-kvartalakh-kvs-/",
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
+    },
     {
       "title": "12 лет большой работы: «КВС» завершила строительство масштабного проекта в Новом Сертолово!",
       "date": "22 декабря 2026",
       "url": "https://kvsspb.ru/novosti/12-let-bolshoy-raboty-kvs-zavershila-stroitelstvo-masshtabnogo-proekta-v-novom-sertolovo/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/0b6/pnzpm3lhzeo32usnjm7vjov0pztn0xop.svg"
     },
     {
       "title": "Главный приз новогоднего адвент-календаря «КВС» нашёл своего победителя!",
@@ -25,18 +37,6 @@
       "date": "20 декабря 2026",
       "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-211226/",
       "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
-    },
-    {
-      "title": "ГК «КВС» — в топ-3 строительных компаний Северо-Запада в медиарейтинге!",
-      "date": "18 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/gk-kvs-v-top-3-stroitelnykh-kompaniy-severo-zapada-v-mediareytinge/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "ГК «КВС» — партнёр года ВТБ!",
-      "date": "17 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/gk-kvs-partnyer-goda-vtb/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
 }
