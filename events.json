@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-23T12:18:12.452Z",
+  "updated": "2026-12-24T10:48:12.532Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "«МЁД» — лидер среди агентств-партнёров «КВС» в 2026 году!",
+      "date": "24 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/myed-lider-sredi-agentstv-partnyerov-kvs-v-2026-godu/",
+      "logo": ""
+    },
     {
       "title": "ГК «КВС» — платиновый партнер Сбера по итогам 2026 года!",
       "date": "23 декабря 2026",
       "url": "https://kvsspb.ru/novosti/gk-kvs-platinovyy-partner-sbera-po-itogam-2026-goda/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Новогоднее волшебство в кварталах «КВС»!",
@@ -31,12 +37,6 @@
       "date": "21 декабря 2026",
       "url": "https://kvsspb.ru/novosti/trendagent-lider-sredi-agregatorov-partnerov-kvs-v-2026-godu/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Итоги невероятной недели Соседского центра «КВС»!",
-      "date": "20 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/itogi-neveroyatnoy-nedeli-sosedskogo-tsentra-kvs-211226/",
-      "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
     }
   ]
 }
