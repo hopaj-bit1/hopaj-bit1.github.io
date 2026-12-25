@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-25T11:18:13.591Z",
+  "updated": "2026-12-25T13:48:12.335Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "«СевЗапМебель» — лучший партнер «КВС» по услугам меблировки!",
+      "date": "25 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/sevzapmebel-luchshiy-partner-kvs-po-uslugam-meblirovki/",
+      "logo": ""
+    },
     {
       "title": "Офис продаж «КВС» в «ПАТИО. Уютном квартале» завершает работу",
       "date": "25 декабря 2026",
       "url": "https://kvsspb.ru/novosti/ofis-prodazh-kvs-v-patio-uyutnom-kvartale-zavershaet-rabotu/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/764/xvk1ughpytqygq183dshy0q4rzc25irr.svg"
     },
     {
       "title": "«МЁД» — лидер среди агентств-партнёров «КВС» в 2026 году!",
@@ -31,12 +37,6 @@
       "date": "22 декабря 2026",
       "url": "https://kvsspb.ru/novosti/12-let-bolshoy-raboty-kvs-zavershila-stroitelstvo-masshtabnogo-proekta-v-novom-sertolovo/",
       "logo": "https://kvsspb.ru/upload/iblock/0b6/pnzpm3lhzeo32usnjm7vjov0pztn0xop.svg"
-    },
-    {
-      "title": "Главный приз новогоднего адвент-календаря «КВС» нашёл своего победителя!",
-      "date": "21 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/glavnyy-priz-novogodnego-advent-kalendarya-kvs-nashyel-svoego-pobeditelya/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
 }
