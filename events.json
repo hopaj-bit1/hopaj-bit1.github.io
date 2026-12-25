@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-24T10:48:12.532Z",
+  "updated": "2026-12-25T11:18:13.591Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Офис продаж «КВС» в «ПАТИО. Уютном квартале» завершает работу",
+      "date": "25 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/ofis-prodazh-kvs-v-patio-uyutnom-kvartale-zavershaet-rabotu/",
+      "logo": ""
+    },
     {
       "title": "«МЁД» — лидер среди агентств-партнёров «КВС» в 2026 году!",
       "date": "24 декабря 2026",
       "url": "https://kvsspb.ru/novosti/myed-lider-sredi-agentstv-partnyerov-kvs-v-2026-godu/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "ГК «КВС» — платиновый партнер Сбера по итогам 2026 года!",
@@ -30,12 +36,6 @@
       "title": "Главный приз новогоднего адвент-календаря «КВС» нашёл своего победителя!",
       "date": "21 декабря 2026",
       "url": "https://kvsspb.ru/novosti/glavnyy-priz-novogodnego-advent-kalendarya-kvs-nashyel-svoego-pobeditelya/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "TrendAgent — лидер среди агрегаторов-партнеров «КВС» в 2026 году!",
-      "date": "21 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/trendagent-lider-sredi-agregatorov-partnerov-kvs-v-2026-godu/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
