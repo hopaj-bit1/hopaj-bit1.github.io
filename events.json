@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-28T10:17:50.866Z",
+  "updated": "2026-12-28T11:48:12.153Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Итоги последней недели декабря в Соседском центре «КВС»",
+      "date": "28 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/itogi-posledney-nedeli-dekabrya-v-sosedskom-tsentre-kvs-/",
+      "logo": ""
+    },
     {
       "title": "«КВС» работает для вас в новогодние каникулы",
       "date": "28 декабря 2026",
       "url": "https://kvsspb.ru/novosti/kvs-rabotaet-dlya-vas-v-novogodnie-kanikuly26/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "«СевЗапМебель» — лучший партнер «КВС» по услугам меблировки!",
@@ -30,12 +36,6 @@
       "title": "ГК «КВС» — платиновый партнер Сбера по итогам 2026 года!",
       "date": "23 декабря 2026",
       "url": "https://kvsspb.ru/novosti/gk-kvs-platinovyy-partner-sbera-po-itogam-2026-goda/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "Новогоднее волшебство в кварталах «КВС»!",
-      "date": "23 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/novogodnee-volshebstvo-v-kvartalakh-kvs-/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
