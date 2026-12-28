@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-25T13:48:12.335Z",
+  "updated": "2026-12-28T10:17:50.866Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "«КВС» работает для вас в новогодние каникулы",
+      "date": "28 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/kvs-rabotaet-dlya-vas-v-novogodnie-kanikuly26/",
+      "logo": ""
+    },
     {
       "title": "«СевЗапМебель» — лучший партнер «КВС» по услугам меблировки!",
       "date": "25 декабря 2026",
       "url": "https://kvsspb.ru/novosti/sevzapmebel-luchshiy-partner-kvs-po-uslugam-meblirovki/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     },
     {
       "title": "Офис продаж «КВС» в «ПАТИО. Уютном квартале» завершает работу",
@@ -31,12 +37,6 @@
       "date": "23 декабря 2026",
       "url": "https://kvsspb.ru/novosti/novogodnee-volshebstvo-v-kvartalakh-kvs-/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "12 лет большой работы: «КВС» завершила строительство масштабного проекта в Новом Сертолово!",
-      "date": "22 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/12-let-bolshoy-raboty-kvs-zavershila-stroitelstvo-masshtabnogo-proekta-v-novom-sertolovo/",
-      "logo": "https://kvsspb.ru/upload/iblock/0b6/pnzpm3lhzeo32usnjm7vjov0pztn0xop.svg"
     }
   ]
 }
