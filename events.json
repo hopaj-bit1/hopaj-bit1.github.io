@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-29T10:48:14.279Z",
+  "updated": "2026-12-29T12:48:14.224Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Итоги 2026 года в ГК «КВС»!",
+      "date": "29 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/itogi-2026-goda-v-gk-kvs-/",
+      "logo": ""
+    },
     {
       "title": "Школа на 550 мест рядом с кварталом «Б15» получила разрешение на ввод в эксплуатацию",
       "date": "29 декабря 2026",
       "url": "https://kvsspb.ru/novosti/shkola-na-550-mest-ryadom-s-kvartalom-b15-poluchila-razreshenie-na-vvod-v-ekspluatatsiyu/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/b41/fdutz4ocpdigwoui04bx6lxah0yvt3hn.svg"
     },
     {
       "title": "Итоги последней недели декабря в Соседском центре «КВС»",
@@ -31,12 +37,6 @@
       "date": "25 декабря 2026",
       "url": "https://kvsspb.ru/novosti/ofis-prodazh-kvs-v-patio-uyutnom-kvartale-zavershaet-rabotu/",
       "logo": "https://kvsspb.ru/upload/iblock/764/xvk1ughpytqygq183dshy0q4rzc25irr.svg"
-    },
-    {
-      "title": "«МЁД» — лидер среди агентств-партнёров «КВС» в 2026 году!",
-      "date": "24 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/myed-lider-sredi-agentstv-partnyerov-kvs-v-2026-godu/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
 }
