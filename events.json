@@ -1,12 +1,18 @@
 {
-  "updated": "2026-12-28T11:48:12.153Z",
+  "updated": "2026-12-29T10:48:14.279Z",
   "source": "https://kvsspb.ru/novosti/",
   "items": [
+    {
+      "title": "Школа на 550 мест рядом с кварталом «Б15» получила разрешение на ввод в эксплуатацию",
+      "date": "29 декабря 2026",
+      "url": "https://kvsspb.ru/novosti/shkola-na-550-mest-ryadom-s-kvartalom-b15-poluchila-razreshenie-na-vvod-v-ekspluatatsiyu/",
+      "logo": ""
+    },
     {
       "title": "Итоги последней недели декабря в Соседском центре «КВС»",
       "date": "28 декабря 2026",
       "url": "https://kvsspb.ru/novosti/itogi-posledney-nedeli-dekabrya-v-sosedskom-tsentre-kvs-/",
-      "logo": ""
+      "logo": "https://kvsspb.ru/upload/iblock/f59/5np3n9n2z73a6pf3layr506ocldus5i5.svg"
     },
     {
       "title": "«КВС» работает для вас в новогодние каникулы",
@@ -30,12 +36,6 @@
       "title": "«МЁД» — лидер среди агентств-партнёров «КВС» в 2026 году!",
       "date": "24 декабря 2026",
       "url": "https://kvsspb.ru/novosti/myed-lider-sredi-agentstv-partnyerov-kvs-v-2026-godu/",
-      "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
-    },
-    {
-      "title": "ГК «КВС» — платиновый партнер Сбера по итогам 2026 года!",
-      "date": "23 декабря 2026",
-      "url": "https://kvsspb.ru/novosti/gk-kvs-platinovyy-partner-sbera-po-itogam-2026-goda/",
       "logo": "https://kvsspb.ru/upload/iblock/20d/24go4w4by18lay3rr5v4fi5829tqile2.svg"
     }
   ]
